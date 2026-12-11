@@ -10,6 +10,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import io.github.mattlavallee.checksandbalances.R
+import io.github.mattlavallee.checksandbalances.ui.currency.CurrencyConverterFragment
 import io.github.mattlavallee.checksandbalances.ui.tags.ManageTagsFragment
 
 class UtilityFragment : Fragment() {
