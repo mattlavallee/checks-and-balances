@@ -127,8 +127,7 @@ class CurrencyConverterFragment: Fragment() {
             val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase() ?: return@setOnClickListener
 
             val exchangeRatesData = currencyViewModel.exchangeRates.value
-            var rate = exchangeRatesData?.currencies?.get(fromCode)
-            rate = 0.0 //temp
+            val rate = exchangeRatesData?.currencies?.get(fromCode)
             if (rate == null || rate <= 0) {
                 Snackbar.make(binding.root, "Exchange rate not available for $fromCode to $toCode", Snackbar.LENGTH_LONG).show()
                 return@setOnClickListener
@@ -146,6 +145,15 @@ class CurrencyConverterFragment: Fragment() {
         val fromCode = binding.fromCurrency.text?.toString()?.trim()?.uppercase() ?: ""
         val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase() ?: ""
         val isLoading = currencyViewModel.isLoading.value == true
+
+        val symbol = if (fromCode.length == 3) {
+            try {
+                Currency.getInstance(fromCode)?.getSymbol(Locale.getDefault()) ?: fromCode
+            } catch (_: Exception) {
+                fromCode
+            }
+        } else null
+        binding.currencyStartingValueContainer.prefixText = symbol
 
         val isValidStartingValue = startingValue != null && startingValue > 0
         val isValidFromCode = fromCode.length == 3 && availableCurrencyCodes.contains(fromCode)

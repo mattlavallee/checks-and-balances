@@ -13,6 +13,8 @@
         android:theme="@style/RobotoThinTextBox"
         android:hint="@string/currency_starting_value_hint"
         app:hintTextColor="@color/colorOnSecondary"
+        app:prefixTextColor="@color/colorOnSecondary"
+        app:prefixTextAppearance="@style/CurrencyPrefixTextAppearance"
         app:boxStrokeColor="@color/colorOnSecondary"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/currency_form_layout"
@@ -37,7 +39,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="15dp"
         android:layout_marginBottom="10dp"
         android:gravity="center_horizontal|center_vertical"
         app:layout_constraintTop_toBottomOf="@id/currency_starting_value_container"
@@ -46,16 +48,18 @@
         app:layout_constraintRight_toRightOf="parent">
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/from_currency_container"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            style="@style/RobotoThinAutoCompleteOutline"
             android:layout_width="140dp"
             android:layout_height="wrap_content"
-            android:hint="@string/currency_starting_prompt">
+            android:hint="@string/currency_starting_prompt"
+            app:hintTextColor="@color/colorOnSecondary"
+            app:boxStrokeColor="@color/colorOnSecondary">
             <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/from_currency"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="20sp"
-                android:fontFamily="sans-serif-light"
+                android:backgroundTint="@color/colorSecondary"
                 android:inputType="textCapCharacters"
                 android:completionThreshold="1"
                 android:maxLength="3" />
@@ -70,16 +74,18 @@
             android:paddingRight="10dp" />
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/to_currency_container"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            style="@style/RobotoThinAutoCompleteOutline"
             android:layout_width="140dp"
             android:layout_height="wrap_content"
-            android:hint="@string/currency_target_prompt">
+            android:hint="@string/currency_target_prompt"
+            app:hintTextColor="@color/colorOnSecondary"
+            app:boxStrokeColor="@color/colorOnSecondary">
             <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/to_currency"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="20sp"
-                android:fontFamily="sans-serif-light"
+                android:backgroundTint="@color/colorSecondary"
                 android:inputType="textCapCharacters"
                 android:completionThreshold="1"
                 android:maxLength="3" />
