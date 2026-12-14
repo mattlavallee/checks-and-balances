@@ -253,12 +253,12 @@ class CurrencyConverterFragment: Fragment() {
     }
 
     private fun showLoading() {
-        binding.loadingIndicator.visibility = View.VISIBLE
+        binding.loadingOverlay.root.visibility = View.VISIBLE
         validateForm()
     }
 
     private fun hideLoading() {
-        binding.loadingIndicator.visibility = View.GONE
+        binding.loadingOverlay.root.visibility = View.GONE
         validateForm()
     }
 }

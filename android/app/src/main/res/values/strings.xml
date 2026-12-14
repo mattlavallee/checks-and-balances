@@ -47,6 +47,7 @@
     <string name="currency_helper_text">to</string>
     <string name="currency_convert_button_text">Convert</string>
     <string name="currency_conversion_placeholder">--</string>
+    <string name="currency_loading_text">Updating exchange rates&#8230;</string>
 
     <string name="vertical_ellipsis">&#8942;</string>
 
