@@ -6,6 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -35,6 +38,18 @@ class CurrencyConverterFragment: Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
+            val imeInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            // Use whichever is larger at the bottom so the keyboard pushes content up
+            // without double-padding the navigation bar when the keyboard is closed
+            val bottomPadding = maxOf(imeInsets.bottom, systemBarInsets.bottom)
+
+            v.updatePadding(bottom = bottomPadding)
+            windowInsets
+        }
 
         setupInputFilters()
         fetchExchangeRates()
@@ -141,10 +156,10 @@ class CurrencyConverterFragment: Fragment() {
 
     private fun calculateExchange() {
         val startingValue = binding.currencyStartingValue.text?.toString()?.trim()?.toDoubleOrNull()
-        val fromCode = binding.fromCurrency.text?.toString()?.trim()?.uppercase()
-        val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase()
+        val fromCode = binding.fromCurrency.text?.toString()?.trim()?.uppercase() ?: ""
+        val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase() ?: ""
 
-        if (startingValue == null || fromCode == null || toCode == null || currencyViewModel.isLoading.value == true) {
+        if (startingValue == null || fromCode.length != 3 || toCode.length != 3 || currencyViewModel.isLoading.value == true) {
             binding.currencyResult.text = ""
             return
         }
