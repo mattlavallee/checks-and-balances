@@ -52,10 +52,12 @@ class CurrencyConverterFragment: Fragment() {
         }
 
         setupInputFilters()
-        fetchExchangeRates()
+        currencyViewModel.fetchExchangeRates()
 
         currencyViewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
-            if (isLoading) showLoading() else hideLoading()
+            val visibility = if (isLoading) View.VISIBLE else View.GONE
+            binding.loadingOverlay.root.visibility = visibility
+            updateForm()
         }
 
         currencyViewModel.error.observe(viewLifecycleOwner) { errorMessage ->
@@ -258,19 +260,5 @@ class CurrencyConverterFragment: Fragment() {
         }
 
         return getCurrencyIndex(localeCurrency, currencyCodes)
-    }
-
-    private fun fetchExchangeRates() {
-        currencyViewModel.fetchExchangeRates()
-    }
-
-    private fun showLoading() {
-        binding.loadingOverlay.root.visibility = View.VISIBLE
-        updateForm()
-    }
-
-    private fun hideLoading() {
-        binding.loadingOverlay.root.visibility = View.GONE
-        updateForm()
     }
 }

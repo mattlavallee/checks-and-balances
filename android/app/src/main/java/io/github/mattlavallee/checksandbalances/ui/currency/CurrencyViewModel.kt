@@ -104,10 +104,6 @@ class CurrencyViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun getExchangeRate(fromCode: String): Double? {
-        return _exchangeRates.value?.currencies?.get(fromCode)
-    }
-
     override fun onCleared() {
         super.onCleared()
         client.close()
