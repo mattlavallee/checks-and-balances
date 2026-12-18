@@ -7,7 +7,11 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.snackbar.Snackbar
 import io.github.mattlavallee.checksandbalances.core.Constants
 import io.github.mattlavallee.checksandbalances.core.Preferences
 import io.github.mattlavallee.checksandbalances.databinding.ActivityMainBinding
@@ -16,11 +20,14 @@ import io.github.mattlavallee.checksandbalances.ui.navigation.FormDispatcher
 import io.github.mattlavallee.checksandbalances.ui.navigation.NavigationBottomSheet
 import io.github.mattlavallee.checksandbalances.ui.navigation.SettingsBottomSheet
 import io.github.mattlavallee.checksandbalances.ui.transactions.TransactionViewModel
+import io.github.mattlavallee.checksandbalances.ui.utilities.NotificationViewModel
+import kotlinx.coroutines.launch
 import java.util.Calendar
 
 class MainActivity : AppCompatActivity() {
     private val accountViewModel: AccountViewModel by viewModels()
     private val transactionViewModel: TransactionViewModel by viewModels()
+    private val notificationViewModel: NotificationViewModel by viewModels()
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,6 +88,16 @@ class MainActivity : AppCompatActivity() {
             val insets = windowInsets.getInsets(WindowInsets.Type.systemBars())
             view.updatePadding(top = insets.top, bottom = insets.bottom)
             windowInsets
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                notificationViewModel.notificationEvents.collect { message ->
+                    Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
+                        .setAnchorView(binding.navigationAppBar)
+                        .show()
+                }
+            }
         }
     }
 

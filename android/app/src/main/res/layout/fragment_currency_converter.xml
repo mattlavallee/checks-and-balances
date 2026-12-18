@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="5dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/currency_starting_value_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:theme="@style/RobotoThinTextBox"
+        android:hint="@string/currency_starting_value_hint"
+        app:hintTextColor="@color/colorOnSecondary"
+        app:prefixTextColor="@color/colorOnSecondary"
+        app:prefixTextAppearance="@style/CurrencyPrefixTextAppearance"
+        app:boxStrokeColor="@color/colorOnSecondary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/currency_form_layout"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintWidth_percent="0.5">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/currency_starting_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:backgroundTint="@color/colorSecondary"
+            android:imeOptions="actionNext"
+            android:maxLines="1"
+            android:textSelectHandle="@color/colorPrimaryDark"
+            android:textCursorDrawable="@null"
+            android:inputType="numberDecimal" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <LinearLayout
+        android:id="@+id/currency_form_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_horizontal|center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/currency_starting_value_container"
+        app:layout_constraintBottom_toTopOf="@id/currency_result"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/from_currency_container"
+            style="@style/RobotoThinAutoCompleteOutline"
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/currency_starting_prompt"
+            app:hintTextColor="@color/colorOnSecondary"
+            app:boxStrokeColor="@color/colorOnSecondary">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/from_currency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:backgroundTint="@color/colorSecondary"
+                android:inputType="textCapCharacters"
+                android:completionThreshold="1"
+                android:maxLength="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:text="@string/currency_helper_text"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/to_currency_container"
+            style="@style/RobotoThinAutoCompleteOutline"
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/currency_target_prompt"
+            app:hintTextColor="@color/colorOnSecondary"
+            app:boxStrokeColor="@color/colorOnSecondary">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/to_currency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:backgroundTint="@color/colorSecondary"
+                android:inputType="textCapCharacters"
+                android:completionThreshold="1"
+                android:maxLength="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/currency_result"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:text="@string/currency_conversion_placeholder"
+        app:layout_constraintTop_toBottomOf="@id/currency_form_layout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent" />
+
+    <include
+        android:id="@+id/loading_overlay"
+        layout="@layout/layout_loading_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
