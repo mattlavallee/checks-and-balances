@@ -11,6 +11,8 @@ class Preferences(activity: Activity) {
     private val themeKey = "theme"
     private val accountSortField = "accountSort"
     private val transactionSortField = "transactionSort"
+    private val fromCurrencyCodeKey = "fromCurrencyCode"
+    private val toCurrencyCodeKey = "toCurrencyCode"
     private val defaultNegativeColor = "#f44336"
 
     private val defaultLightPositiveColor = "#737373"
@@ -83,6 +85,28 @@ class Preferences(activity: Activity) {
         }
         with(preferences.edit()) {
             putString(colorKey, savedColor)
+            apply()
+        }
+    }
+
+    fun getFromCurrencyCode(): String? {
+        return preferences.getString(fromCurrencyCodeKey, null)
+    }
+
+    fun setFromCurrencyCode(currencyCode: String) {
+        with(preferences.edit()) {
+            putString(fromCurrencyCodeKey, currencyCode)
+            apply()
+        }
+    }
+
+    fun getToCurrencyCode(): String? {
+        return preferences.getString(toCurrencyCodeKey, null)
+    }
+
+    fun setToCurrencyCode(currencyCode: String) {
+        with(preferences.edit()) {
+            putString(toCurrencyCodeKey, currencyCode)
             apply()
         }
     }

@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import io.github.mattlavallee.checksandbalances.R
+import io.github.mattlavallee.checksandbalances.core.Preferences
 import io.github.mattlavallee.checksandbalances.databinding.FragmentCurrencyConverterBinding
 import io.github.mattlavallee.checksandbalances.ui.utilities.NotificationViewModel
 import java.text.NumberFormat
@@ -23,6 +24,7 @@ import java.util.Locale
 class CurrencyConverterFragment: Fragment() {
     private val currencyViewModel: CurrencyViewModel by activityViewModels()
     private val notificationViewModel: NotificationViewModel by activityViewModels()
+    private lateinit var preferences: Preferences
     private lateinit var binding: FragmentCurrencyConverterBinding
     private var availableCurrencyCodes: List<String> = emptyList()
 
@@ -49,6 +51,18 @@ class CurrencyConverterFragment: Fragment() {
 
             v.updatePadding(bottom = bottomPadding)
             windowInsets
+        }
+
+        preferences = Preferences(requireActivity())
+        if (currencyViewModel.startingCurrency.value == null) {
+            preferences.getFromCurrencyCode()?.let {
+                currencyViewModel.setCurrencyCode(it, CurrencyViewModel.CurrencyTarget.STARTING)
+            }
+        }
+        preferences.getToCurrencyCode()?.let {
+            if (it != currencyViewModel.targetCurrency.value) {
+                currencyViewModel.setCurrencyCode(it, CurrencyViewModel.CurrencyTarget.TARGET)
+            }
         }
 
         setupInputFilters()
@@ -110,6 +124,7 @@ class CurrencyConverterFragment: Fragment() {
             val selectedCode = parent.getItemAtPosition(position).toString()
             if (selectedCode != currencyViewModel.startingCurrency.value) {
                 currencyViewModel.setCurrencyCode(selectedCode, CurrencyViewModel.CurrencyTarget.STARTING)
+                preferences.setFromCurrencyCode(selectedCode)
             }
             updateForm()
         }
@@ -117,6 +132,7 @@ class CurrencyConverterFragment: Fragment() {
             val code = editable?.toString()?.uppercase() ?: ""
             if (code.length == 3 && code != currencyViewModel.startingCurrency.value && availableCurrencyCodes.contains(code)) {
                 currencyViewModel.setCurrencyCode(code, CurrencyViewModel.CurrencyTarget.STARTING)
+                preferences.setFromCurrencyCode(code)
             }
             updateForm()
         }
@@ -125,6 +141,7 @@ class CurrencyConverterFragment: Fragment() {
             val selectedCode = parent.getItemAtPosition(position).toString()
             if (selectedCode != currencyViewModel.targetCurrency.value) {
                 currencyViewModel.setCurrencyCode(selectedCode, CurrencyViewModel.CurrencyTarget.TARGET)
+                preferences.setToCurrencyCode(selectedCode)
                 currencyViewModel.fetchExchangeRates()
             }
             updateForm()
@@ -133,6 +150,7 @@ class CurrencyConverterFragment: Fragment() {
             val code = editable?.toString()?.uppercase() ?: ""
             if ((code.length == 3) && (code != currencyViewModel.targetCurrency.value) && availableCurrencyCodes.contains(code)) {
                 currencyViewModel.setCurrencyCode(code, CurrencyViewModel.CurrencyTarget.TARGET)
+                preferences.setToCurrencyCode(code)
                 currencyViewModel.fetchExchangeRates()
             }
             updateForm()
