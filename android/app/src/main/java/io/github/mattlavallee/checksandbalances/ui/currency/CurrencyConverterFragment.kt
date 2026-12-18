@@ -9,16 +9,17 @@ import android.widget.ArrayAdapter
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import io.github.mattlavallee.checksandbalances.R
 import io.github.mattlavallee.checksandbalances.databinding.FragmentCurrencyConverterBinding
+import io.github.mattlavallee.checksandbalances.ui.utilities.NotificationViewModel
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
 
 class CurrencyConverterFragment: Fragment() {
     private val currencyViewModel: CurrencyViewModel by activityViewModels()
+    private val notificationViewModel: NotificationViewModel by activityViewModels()
     private lateinit var binding: FragmentCurrencyConverterBinding
     private var availableCurrencyCodes: List<String> = emptyList()
 
@@ -44,7 +45,7 @@ class CurrencyConverterFragment: Fragment() {
 
         currencyViewModel.error.observe(viewLifecycleOwner) { errorMessage ->
             if (!errorMessage.isNullOrEmpty()) {
-                Snackbar.make(binding.root, errorMessage, Snackbar.LENGTH_LONG).show()
+                notificationViewModel.showNotification(errorMessage)
             }
         }
 
@@ -73,12 +74,12 @@ class CurrencyConverterFragment: Fragment() {
                 CurrencyViewModel.CurrencyTarget.TARGET
             )
 
-            validateForm()
+            updateForm()
         }
 
         // validate after starting price is updated
         binding.currencyStartingValue.doAfterTextChanged {
-            validateForm()
+            updateForm()
         }
 
         binding.fromCurrency.setOnClickListener {
@@ -93,14 +94,14 @@ class CurrencyConverterFragment: Fragment() {
             if (selectedCode != currencyViewModel.startingCurrency.value) {
                 currencyViewModel.setCurrencyCode(selectedCode, CurrencyViewModel.CurrencyTarget.STARTING)
             }
-            validateForm()
+            updateForm()
         }
         binding.fromCurrency.doAfterTextChanged { editable ->
             val code = editable?.toString()?.uppercase() ?: ""
             if (code.length == 3 && code != currencyViewModel.startingCurrency.value && availableCurrencyCodes.contains(code)) {
                 currencyViewModel.setCurrencyCode(code, CurrencyViewModel.CurrencyTarget.STARTING)
             }
-            validateForm()
+            updateForm()
         }
 
         binding.toCurrency.setOnItemClickListener { parent, _, position, _ ->
@@ -109,7 +110,7 @@ class CurrencyConverterFragment: Fragment() {
                 currencyViewModel.setCurrencyCode(selectedCode, CurrencyViewModel.CurrencyTarget.TARGET)
                 currencyViewModel.fetchExchangeRates()
             }
-            validateForm()
+            updateForm()
         }
         binding.toCurrency.doAfterTextChanged { editable ->
             val code = editable?.toString()?.uppercase() ?: ""
@@ -117,34 +118,14 @@ class CurrencyConverterFragment: Fragment() {
                 currencyViewModel.setCurrencyCode(code, CurrencyViewModel.CurrencyTarget.TARGET)
                 currencyViewModel.fetchExchangeRates()
             }
-            validateForm()
+            updateForm()
         }
 
-        binding.convertButton.setOnClickListener {
-            val startingValueText = binding.currencyStartingValue.text?.toString()?.trim() ?: return@setOnClickListener
-            val startingValue = startingValueText.toDoubleOrNull() ?: return@setOnClickListener
-            val fromCode = binding.fromCurrency.text?.toString()?.trim()?.uppercase() ?: return@setOnClickListener
-            val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase() ?: return@setOnClickListener
-
-            val exchangeRatesData = currencyViewModel.exchangeRates.value
-            val rate = exchangeRatesData?.currencies?.get(fromCode)
-            if (rate == null || rate <= 0) {
-                Snackbar.make(binding.root, "Exchange rate not available for $fromCode to $toCode", Snackbar.LENGTH_LONG).show()
-                return@setOnClickListener
-            }
-
-            val convertedAmount = startingValue / rate
-            binding.currencyResult.text = formatCurrencyResult(convertedAmount, toCode)
-        }
-
-        validateForm()
+        updateForm()
     }
 
-    private fun validateForm() {
-        val startingValue = (binding.currencyStartingValue.text?.toString()?.trim() ?: "").toDoubleOrNull()
+    private fun updateForm() {
         val fromCode = binding.fromCurrency.text?.toString()?.trim()?.uppercase() ?: ""
-        val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase() ?: ""
-        val isLoading = currencyViewModel.isLoading.value == true
 
         val symbol = if (fromCode.length == 3) {
             try {
@@ -155,13 +136,29 @@ class CurrencyConverterFragment: Fragment() {
         } else null
         binding.currencyStartingValueContainer.prefixText = symbol
 
-        val isValidStartingValue = startingValue != null && startingValue > 0
-        val isValidFromCode = fromCode.length == 3 && availableCurrencyCodes.contains(fromCode)
-        val isValidToCode = toCode.length == 3 && availableCurrencyCodes.contains(toCode)
-        val currenciesDiffer = fromCode != toCode
+        calculateExchange()
+    }
 
-        val isFormValid = isValidStartingValue && isValidFromCode && isValidToCode && currenciesDiffer && !isLoading
-        binding.convertButton.isEnabled = isFormValid
+    private fun calculateExchange() {
+        val startingValue = binding.currencyStartingValue.text?.toString()?.trim()?.toDoubleOrNull()
+        val fromCode = binding.fromCurrency.text?.toString()?.trim()?.uppercase()
+        val toCode = binding.toCurrency.text?.toString()?.trim()?.uppercase()
+
+        if (startingValue == null || fromCode == null || toCode == null || currencyViewModel.isLoading.value == true) {
+            binding.currencyResult.text = ""
+            return
+        }
+
+        val exchangeRatesData = currencyViewModel.exchangeRates.value
+        val rate = exchangeRatesData?.currencies?.get(fromCode)
+        if (rate == null || rate <= 0) {
+            notificationViewModel.showNotification("Exchange rate not available for $fromCode to $toCode")
+            binding.currencyResult.text = ""
+            return
+        }
+
+        val convertedAmount = startingValue / rate
+        binding.currencyResult.text = formatCurrencyResult(convertedAmount, toCode)
     }
 
     private fun formatCurrencyResult(amount: Double, currencyCode: String): String {
@@ -254,11 +251,11 @@ class CurrencyConverterFragment: Fragment() {
 
     private fun showLoading() {
         binding.loadingOverlay.root.visibility = View.VISIBLE
-        validateForm()
+        updateForm()
     }
 
     private fun hideLoading() {
         binding.loadingOverlay.root.visibility = View.GONE
-        validateForm()
+        updateForm()
     }
 }
