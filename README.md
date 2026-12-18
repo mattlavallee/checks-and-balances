@@ -52,7 +52,14 @@ Archive All Transactions is a setting available when tapping in to an Account. I
 that will let you archive all existing transactions rather than needing to go through the settings 
 menu for each individual transaction.
 
+#### Utilities
+
 Manage Tags is an action that will let you view and manage all tags that you have ever created. This 
 screen will give you an overview of all your tags (perhaps there was a typo, or two similarly named 
 tags for the same type of transaction). You will see how many transactions are currently associated 
 with each tag and will have the ability to delete any tags that you no longer want.
+
+Currency Converter is a view that lets you easily convert between currencies using the latest daily 
+conversion rates table. This screen will help you easily convert to your home currency or between 
+any two currencies you want, helping when traveling abroad or just seeing the comparable cost for 
+upcoming travel.
