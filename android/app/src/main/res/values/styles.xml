@@ -37,6 +37,17 @@
         <item name="android:textColorSecondary">@color/colorControlNormal</item> <!-- days of week -->
     </style>
 
+    <style name="ShapeAppearanceOverlay.App.Fab.Squircle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="App.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/bottom_nav_indicator_color</item>
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+
     <style name="RobotoThinTextView" parent="Widget.MaterialComponents.TextView">
         <item name="android:fontFamily">sans-serif-light</item>
         <item name="fontFamily">sans-serif-light</item>

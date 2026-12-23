@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">Checks and Balances</string>
 
+    <string name="app_bar_accounts">Accounts</string>
+    <string name="app_bar_utilities">Utilities</string>
+
     <string name="home_create_account">Add Account</string>
     <string name="home_create_transaction">Add Transaction</string>
     <string name="home_delete_transactions">Archive Transactions</string>
