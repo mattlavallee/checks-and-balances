@@ -1,19 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#4CAF50</color>
-    <color name="colorPrimaryDark">#388E3C</color>
-    <color name="colorAccent">#D9D3B8</color>
-    <color name="colorSecondary">#FFFFFF</color>
-    <color name="colorOnSecondary">#4CAF50</color>
-    <color name="colorOnSecondaryAlpha">#964CAF50</color>
-    <color name="colorControlNormal">#2D2D2D</color>
-    <color name="colorMenuItemNormal">#2D2D2D</color>
-    <color name="colorIconTint">#737373</color>
-    <color name="fragmentBackground">@color/colorSecondary</color>
-    <color name="mtrl_textinput_default_box_stroke_color">@color/colorIconTint</color>
-
-    <color name="positiveButtonTextColor">@color/colorControlNormal</color>
-    <color name="negativeButtonTextColor">@color/colorControlNormal</color>
+    <color name="colorPrimary">#00552E</color> <!-- primary actions, FAB, save buttons, colorControlActivated -->
+    <color name="colorOnPrimary">#FFFFFF</color> <!-- Text/icons on primary buttons and FAB -->
+    <color name="colorPrimaryContainer">#1F6E43</color> <!-- tonal primary containers, active highlights -->
+    <color name="colorOnPrimaryContainer">#9FEDB7</color> <!-- text/icons on primary containers -->
+    <color name="colorPrimaryDark">#F8F9FF</color> <!-- Status bar/deepest background tone (light status icons in light) -->
+    <color name="colorAccent">#00552E</color> <!-- legacy AppCompat alias for colorPrimary -->
+    <color name="colorSecondary">#516073</color> <!-- cool slate secondary accents -->
+    <color name="colorOnSecondary">#FFFFFF</color> <!-- text/icons on colorSecondary -->
+    <color name="colorOnSecondaryAlpha">#B3FFFFFF</color> <!-- 70% alpha colorOnSecondary for muted labels/icons -->
+    <color name="colorSecondaryContainer">#576679</color> <!-- active nav pull, filter chips, segmented control selection -->
+    <color name="fragmentBackground">#F8F9FF</color> <!-- android:windowBackground and colorSurface -->
+    <color name="colorSurfaceContainerLow">#F1F3FB</color> <!-- account and transaction cards -->
+    <color name="colorSurfaceContainer">#ECEEF6</color> <!-- bottom sheets and bottom navigation bar -->
+    <color name="colorSurfaceContainerHigh">#E6E8F0</color> <!-- input fields, nested sheet option rows -->
+    <color name="colorOnSurface">#181C21</color> <!-- primary text (android:textColorPrimary) -->
+    <color name="colorControlNormal">#43474F</color> <!-- unfocused inputs, unselected radios/switches, secondary text -->
+    <color name="colorMenuItemNormal">#43474F</color> <!-- top bar and inactive bottom bar menu items -->
+    <color name="colorIconTint">#43474F</color> <!-- default toolbar, list row and action icon tint -->
+    <color name="colorOutline">#737780</color> <!-- segmented button borders, active outlines -->
+    <color name="colorOutlineVariant">#C3C6D0</color> <!-- card/input hairlines and sheet dividers -->
+    <color name="colorError">#BA1A1A</color> <!-- deductions, negative amounts, destructive actions -->
+    <color name="colorErrorContainer">#FFDAD5</color> <!-- archive/delete confirmation banners -->
+    <color name="colorSuccess">#3E8550</color> <!-- positive balance/amount indicator -->
+    <color name="mtrl_textinput_default_box_stroke_color">#C3C6D0</color> <!-- default unfocused TextInputLayout outline stroke (focus uses colorPrimary) -->
 
 
     <color name="color_palette_red">#F44336</color>
