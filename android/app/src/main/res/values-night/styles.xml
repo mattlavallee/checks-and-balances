@@ -10,6 +10,8 @@
         <item name="colorOnSecondary">@color/colorOnSecondary</item>
         <item name="colorControlNormal">@color/colorControlNormal</item>
         <item name="actionMenuTextColor">@color/colorControlNormal</item>
+        <item name="android:colorBackground">@color/fragmentBackground</item>
+        <item name="android:windowBackground">@color/fragmentBackground</item>
         <item name="android:statusBarColor">?android:colorBackground</item>
 
         <item name="android:navigationBarColor">@color/colorSecondary</item>

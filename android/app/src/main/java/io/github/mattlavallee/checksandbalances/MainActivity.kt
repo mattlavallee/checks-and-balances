@@ -15,8 +15,10 @@ import com.google.android.material.snackbar.Snackbar
 import io.github.mattlavallee.checksandbalances.core.Constants
 import io.github.mattlavallee.checksandbalances.core.Preferences
 import io.github.mattlavallee.checksandbalances.databinding.ActivityMainBinding
+import io.github.mattlavallee.checksandbalances.ui.account.AccountFragment
 import io.github.mattlavallee.checksandbalances.ui.account.AccountViewModel
 import io.github.mattlavallee.checksandbalances.ui.navigation.FormDispatcher
+import io.github.mattlavallee.checksandbalances.ui.navigation.SettingsBottomSheet
 import io.github.mattlavallee.checksandbalances.ui.transactions.TransactionViewModel
 import io.github.mattlavallee.checksandbalances.ui.utilities.NotificationViewModel
 import kotlinx.coroutines.launch
@@ -49,28 +51,30 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-//        setSupportActionBar(binding.navigationAppBar)
-//        binding.navigationAppBar.replaceMenu(R.menu.bottom_nav_menu)
+        supportFragmentManager.addOnBackStackChangedListener { syncToolbarBackArrow() }
+
+        binding.mainAppToolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.action_settings -> {
+                    val settingsBottomSheetMenu: SettingsBottomSheet =
+                        supportFragmentManager.findFragmentByTag(Constants.settingsMenuTag) as SettingsBottomSheet?
+                            ?: SettingsBottomSheet()
+                    val stackCount = supportFragmentManager.backStackEntryCount
+                    val currFragment = if (stackCount > 0) supportFragmentManager.getBackStackEntryAt(stackCount - 1) else null
+                    val isTransactionFragment = currFragment?.name == Constants.transactionViewTag
+                    settingsBottomSheetMenu.setIsTransactionViewVisible(isTransactionFragment)
+                    settingsBottomSheetMenu.setMenuDisplayText()
+                    settingsBottomSheetMenu.show(supportFragmentManager, Constants.settingsMenuTag)
+                    true
+                }
+                else -> false
+            }
+        }
 //        binding.navigationAppBar.setNavigationOnClickListener {
 //            val navigationBottomSheetMenu: NavigationBottomSheet =
 //                supportFragmentManager.findFragmentByTag(Constants.homeMenuTag) as NavigationBottomSheet?
 //                    ?: NavigationBottomSheet()
 //            navigationBottomSheetMenu.show(supportFragmentManager, Constants.homeMenuTag)
-//        }
-
-//        binding.navigationAppBar.setOnMenuItemClickListener {
-//            if (it!!.itemId == R.id.navigation_settings) {
-//                val settingsBottomSheetMenu: SettingsBottomSheet =
-//                    supportFragmentManager.findFragmentByTag(Constants.settingsMenuTag) as SettingsBottomSheet?
-//                        ?: SettingsBottomSheet()
-//                val stackCount = supportFragmentManager.backStackEntryCount
-//                val currFragment = if (stackCount > 0) supportFragmentManager.getBackStackEntryAt(stackCount - 1) else null
-//                val isTransactionFragment = currFragment?.name == Constants.transactionViewTag
-//                settingsBottomSheetMenu.setIsTransactionViewVisible(isTransactionFragment)
-//                settingsBottomSheetMenu.setMenuDisplayText()
-//                settingsBottomSheetMenu.show(supportFragmentManager, Constants.settingsMenuTag)
-//            }
-//            true
 //        }
 
         var accountCount = 0
@@ -95,12 +99,6 @@ class MainActivity : AppCompatActivity() {
             FormDispatcher.launch(supportFragmentManager, tag, bundle)
         }
 
-        binding.navHostFragment.setOnApplyWindowInsetsListener { view, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsets.Type.systemBars())
-            view.updatePadding(top = insets.top, bottom = insets.bottom)
-            windowInsets
-        }
-
         // Offset FAB upward by half the bottom bar's system-bar padding so it stays
         // vertically centered with the navigation items instead of the full inset height.
         binding.bottomNavigation.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
@@ -108,6 +106,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         syncBottomNavSelection()
+        syncToolbarBackArrow()
         supportFragmentManager.addOnBackStackChangedListener {
             syncBottomNavSelection()
         }
@@ -145,6 +144,21 @@ class MainActivity : AppCompatActivity() {
 
         if (itemId != null) {
             binding.bottomNavigation.menu.findItem(itemId)?.isChecked = true
+        }
+    }
+
+    private fun syncToolbarBackArrow() {
+        val currentFragment = supportFragmentManager.findFragmentByTag(Constants.accountViewTag)
+        val isAccountOverview = currentFragment is AccountFragment
+        val hasBackStack = supportFragmentManager.backStackEntryCount > 0
+        val showBackArrow = hasBackStack && !isAccountOverview
+
+        if (showBackArrow) {
+            binding.mainAppToolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+            binding.mainAppToolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        } else {
+            binding.mainAppToolbar.navigationIcon = null
+            binding.mainAppToolbar.setNavigationOnClickListener { null }
         }
     }
 }

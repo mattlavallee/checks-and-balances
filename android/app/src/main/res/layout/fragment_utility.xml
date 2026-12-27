@@ -8,28 +8,6 @@
     android:tag="UTILITIES_FRAGMENT"
     tools:context=".ui.utilities.UtilityFragment">
 
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/app_logo_container"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical|center_horizontal"
-        android:orientation="horizontal"
-        android:paddingBottom="10sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/app_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:paddingStart="20sp"
-            android:paddingEnd="20sp"
-            android:text="@string/app_name"
-            android:textSize="24sp" />
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_utilities"
         android:layout_width="0dp"
@@ -44,7 +22,7 @@
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/app_logo_container" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/utility_tab_layout"
