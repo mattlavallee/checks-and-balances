@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<font-family
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/red_hat_mono_regular"
+        app:fontStyle="normal"
+        app:font="@font/red_hat_mono_regular"
+        app:fontWeight="400" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="500"
+        android:font="@font/red_hat_mono_medium"
+        app:fontStyle="normal"
+        app:font="@font/red_hat_mono_medium"
+        app:fontWeight="400" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="600"
+        android:font="@font/red_hat_mono_semibold"
+        app:fontStyle="normal"
+        app:font="@font/red_hat_mono_semibold"
+        app:fontWeight="400" />
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="700"
+        android:font="@font/red_hat_mono_bold"
+        app:fontStyle="normal"
+        app:font="@font/red_hat_mono_bold"
+        app:fontWeight="400" />
+</font-family>

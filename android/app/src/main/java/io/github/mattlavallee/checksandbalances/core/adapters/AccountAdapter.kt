@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import androidx.core.view.removeItemAt
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -78,6 +79,10 @@ class AccountAdapter(
             val color =
                 if (account.startingBalance >= 0) preferences.getPositiveColor() else preferences.getNegativeColor()
             holder.accountTotal.setTextColor(Color.parseColor(color))
+        } else {
+            holder.accountTotal.setTextColor(
+                ContextCompat.getColor(holder.itemView.context, R.color.colorOnSurface)
+            )
         }
 
         holder.accountOverflow.tag = account.id

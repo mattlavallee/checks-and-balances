@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import io.github.mattlavallee.checksandbalances.R
@@ -83,6 +84,10 @@ class TransactionAdapter(
         if (transWithTags.transaction.amount != 0.0) {
             val color = if (transWithTags.transaction.amount >= 0) preferences.getPositiveColor() else preferences.getNegativeColor()
             holder.binding.transactionCardViewAmount.setTextColor(Color.parseColor(color))
+        } else {
+            holder.binding.transactionCardViewAmount.setTextColor(
+                ContextCompat.getColor(holder.itemView.context, R.color.colorOnSurface)
+            )
         }
 
         holder.binding.transactionCardViewDateDescription.text = holder.itemView.context.getString(

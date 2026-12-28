@@ -12,7 +12,13 @@
     <string name="home_utilities">Utilities</string>
     <string name="home_feedback">Help &amp; Feedback</string>
 
-    <string name="fragment_account_title">Accounts Overview</string>
+    <string name="fragment_account_title">Accounts</string>
+    <string name="fragment_account_summary">All Accounts Total</string>
+    <plurals name="fragment_account_summary_accounts_total">
+        <item quantity="one">%d account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <string name="fragment_account_summary_last_updated">Updated %s</string>
     <string name="fragment_account_empty_message">To get started, use the + button below or left menu to add an account</string>
 
     <string name="fragment_manage_tags_title">Manage Tags</string>

@@ -13,7 +13,9 @@ import androidx.recyclerview.widget.RecyclerView
 import io.github.mattlavallee.checksandbalances.R
 import io.github.mattlavallee.checksandbalances.core.Preferences
 import io.github.mattlavallee.checksandbalances.core.Constants
+import io.github.mattlavallee.checksandbalances.core.FormatUtils
 import io.github.mattlavallee.checksandbalances.core.adapters.AccountAdapter
+import io.github.mattlavallee.checksandbalances.core.extensions.toMmmDd
 import io.github.mattlavallee.checksandbalances.database.entities.Account
 import io.github.mattlavallee.checksandbalances.databinding.FragmentAccountBinding
 import io.github.mattlavallee.checksandbalances.ui.navigation.FormDispatcher
@@ -49,7 +51,11 @@ class AccountFragment: Fragment() {
 
         accountViewModel.getAllAccountsWithSum().observe(viewLifecycleOwner) {itList ->
             val accounts: ArrayList<Account> = ArrayList()
+            var lastModified: Long = 0
             itList.mapTo(accounts) { it ->
+                if (it.last_modified > lastModified) {
+                    lastModified = it.last_modified
+                }
                 val balance = it.starting_balance + it.sum
                 Account(it.id, it.name, it.description?: "", balance, it.is_active)
             }
@@ -58,6 +64,19 @@ class AccountFragment: Fragment() {
 
             val emptyMessageVisibility = if (itList.isNotEmpty()) View.GONE else View.VISIBLE
             binding.accountEmptyContainer.visibility = emptyMessageVisibility
+
+            binding.accountSummary.accountSummaryAccountTotal.text = resources.getQuantityString(
+                R.plurals.fragment_account_summary_accounts_total,
+                accounts.size,
+                accounts.size
+            )
+            val allAccountTotal = accounts.fold(0.0) { acc, act ->
+                acc + act.startingBalance
+            }
+            binding.accountSummary.accountSummaryTotal.text = FormatUtils.currencyFormat().format(allAccountTotal)
+            val updatedText = if (accounts.isEmpty()) "No Entries"
+                else resources.getString(R.string.fragment_account_summary_last_updated, lastModified.toMmmDd())
+            binding.accountSummary.accountSummaryLastDate.text = updatedText
         }
 
         binding.accountRecyclerView.layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)

@@ -1,41 +1,151 @@
 <resources>
 
-    <!-- Base application theme. -->
-    <style name="ChecksAndBalances" parent="Theme.MaterialComponents.DayNight">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-
+    <!-- Shared base theme (light & dark color and typography mappings live here once). -->
+    <style name="Base.ChecksAndBalances" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorPrimaryContainer">@color/colorPrimaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/colorOnPrimaryContainer</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorControlActivated">@color/colorPrimary</item>
+
         <item name="colorSecondary">@color/colorSecondary</item>
         <item name="colorOnSecondary">@color/colorOnSecondary</item>
-        <item name="colorControlNormal">@color/colorControlNormal</item>
-        <item name="actionMenuTextColor">@color/colorControlNormal</item>
+        <item name="colorSecondaryContainer">@color/colorSecondaryContainer</item>
+
         <item name="android:colorBackground">@color/fragmentBackground</item>
         <item name="android:windowBackground">@color/fragmentBackground</item>
-        <item name="android:statusBarColor">?android:colorBackground</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorSurface">@color/fragmentBackground</item>
+        <item name="colorSurfaceContainerLow">@color/colorSurfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/colorSurfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/colorSurfaceContainerHigh</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
 
-        <item name="navigationIcon">@drawable/ic_menu_light_24dp</item>
+        <item name="android:textColorPrimary">@color/colorOnSurface</item>
+        <item name="android:textColorSecondary">@color/colorControlNormal</item>
+        <item name="colorControlNormal">@color/colorControlNormal</item>
+        <item name="actionMenuTextColor">@color/colorControlNormal</item>
+
+        <item name="colorOutline">@color/colorOutline</item>
+        <item name="colorOutlineVariant">@color/colorOutlineVariant</item>
+        <item name="colorError">@color/colorError</item>
+        <item name="colorErrorContainer">@color/colorErrorContainer</item>
+
+        <item name="android:statusBarColor">?android:colorBackground</item>
         <item name="colorControlHighlight">@color/menu_item_color</item>
         <item name="selectableItemBackground">@android:color/transparent</item>
 
-        <item name="android:fontFamily">sans-serif-light</item>
-        <item name="fontFamily">sans-serif-light</item>
+        <!-- Default app font: Instrument Sans -->
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="fontFamily">@font/instrument_sans</item>
+
+        <!-- Material 3 typescale overrides -->
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.App.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.App.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.App.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.App.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.App.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.App.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.App.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.App.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.App.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.App.LabelSmall</item>
     </style>
 
-    <style name="CABBottomSheet" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
+    <!-- Light application theme. -->
+    <style name="ChecksAndBalances" parent="Base.ChecksAndBalances">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="navigationIcon">@drawable/ic_menu_light_24dp</item>
+    </style>
+
+    <!-- Typography: Wix Madefor Display (headings, card titles, balances) -->
+    <style name="TextAppearance.App.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/wix_madefor_display</item>
+        <item name="android:fontFamily">@font/wix_madefor_display</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="TextAppearance.App.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/wix_madefor_display</item>
+        <item name="android:fontFamily">@font/wix_madefor_display</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="TextAppearance.App.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/wix_madefor_display</item>
+        <item name="android:fontFamily">@font/wix_madefor_display</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+
+    <style name="TextAppearance.App.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/wix_madefor_display</item>
+        <item name="android:fontFamily">@font/wix_madefor_display</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="TextAppearance.App.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/wix_madefor_display</item>
+        <item name="android:fontFamily">@font/wix_madefor_display</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+
+    <!-- Typography: Instrument Sans (descriptions, body copy, buttons, chips, labels) -->
+    <style name="TextAppearance.App.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <style name="TextAppearance.App.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <style name="TextAppearance.App.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <style name="TextAppearance.App.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <style name="TextAppearance.App.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <style name="TextAppearance.App.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/instrument_sans</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+
+    <!-- Typography: Red Hat Mono (monospace values and technical labels) -->
+    <style name="TextAppearance.App.Mono" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/red_hat_mono</item>
+        <item name="android:fontFamily">@font/red_hat_mono</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <style name="CABBottomSheet" parent="Theme.Material3.DayNight.BottomSheetDialog">
         <item name="android:windowIsFloating">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
-    <style name="CABDialog" parent="ThemeOverlay.MaterialComponents.Dialog">
-        <item name="colorAccent">@color/colorPrimaryDark</item> <!-- header background -->
-        <item name="android:windowBackground">@color/colorSecondary</item> <!-- calendar background -->
+    <style name="CABDialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="colorAccent">@color/colorPrimary</item> <!-- header background -->
+        <item name="android:windowBackground">@color/colorSurfaceContainerHigh</item> <!-- calendar background -->
         <item name="android:colorControlActivated">@color/colorPrimary</item> <!-- selected day -->
-        <item name="android:textColorPrimary">@color/colorControlNormal</item> <!-- days of month -->
+        <item name="android:textColorPrimary">@color/colorOnSurface</item> <!-- days of month -->
         <item name="android:textColorSecondary">@color/colorControlNormal</item> <!-- days of week -->
     </style>
 
@@ -50,51 +160,12 @@
         <item name="android:height">32dp</item>
     </style>
 
-    <style name="RobotoThinTextView" parent="Widget.MaterialComponents.TextView">
-        <item name="android:fontFamily">sans-serif-light</item>
-        <item name="fontFamily">sans-serif-light</item>
-    </style>
-
-    <style name="RobotoThinTextBox" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
-        <item name="android:fontFamily">sans-serif-light</item>
-        <item name="hintTextColor">@color/colorPrimaryDark</item>
-        <item name="boxStrokeColor">@color/colorPrimaryDark</item>
-    </style>
-
-    <style name="CurrencyPrefixTextAppearance" parent="TextAppearance.MaterialComponents.Subtitle1">
+    <style name="CurrencyPrefixTextAppearance" parent="TextAppearance.App.TitleMedium">
         <item name="android:textSize">24sp</item>
     </style>
 
-    <style name="RobotoThinAutocomplete" parent="Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu">
-        <item name="android:fontFamily">sans-serif-light</item>
-        <item name="hintTextColor">@color/colorPrimaryDark</item>
-        <item name="boxStrokeColor">@color/colorPrimaryDark</item>
-    </style>
-
-    <style name="RobotoThinAutoCompleteOutline" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="android:fontFamily">sans-serif-light</item>
-        <item name="hintTextColor">@color/colorPrimaryDark</item>
-        <item name="boxStrokeColor">@color/colorPrimaryDark</item>
-        <item name="endIconTint">@color/colorPrimaryDark</item>
-        <item name="android:colorControlActivated">@color/colorPrimary</item>
-
-        <!-- Override the theme attributes for this TextInputLayout and its child -->
-        <item name="materialThemeOverlay">@style/AutoCompleteThemeOverlay</item>
-    </style>
-
-    <style name="AutoCompleteThemeOverlay" parent="">
-        <item name="colorPrimary">@color/colorPrimaryDark</item>
-        <item name="colorControlActivated">@color/colorPrimaryDark</item>
-    </style>
-
-    <style name="RobotoThinButton" parent="Widget.MaterialComponents.Button">
-        <item name="android:fontFamily">sans-serif-light</item>
-        <item name="fontFamily">sans-serif-light</item>
-    </style>
-
-    <style name="RobotoTabIndicator" parent="TextAppearance.Design.Tab">
+    <style name="RobotoTabIndicator" parent="TextAppearance.App.LabelLarge">
         <item name="android:textSize">18sp</item>
-        <item name="android:fontFamily">sans-serif</item>
         <item name="android:textAllCaps">false</item>
         <item name="textAllCaps">false</item>
     </style>

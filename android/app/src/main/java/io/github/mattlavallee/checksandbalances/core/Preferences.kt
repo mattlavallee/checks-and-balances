@@ -3,9 +3,10 @@ package io.github.mattlavallee.checksandbalances.core
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 
-class Preferences(activity: Activity) {
+class Preferences(private val activity: Activity) {
     private val prefKey = "io.github.mattlavallee.checksandbalances.settings"
     private val defaultTheme = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
     private val themeKey = "theme"
@@ -13,10 +14,11 @@ class Preferences(activity: Activity) {
     private val transactionSortField = "transactionSort"
     private val fromCurrencyCodeKey = "fromCurrencyCode"
     private val toCurrencyCodeKey = "toCurrencyCode"
-    private val defaultNegativeColor = "#f44336"
+    private val defaultLightNegativeColor = "#BA1A1A"
+    private val defaultDarkNegativeColor = "#FFB4AB"
 
-    private val defaultLightPositiveColor = "#737373"
-    private val defaultDarkPositiveColor = "#bfbfbf"
+    private val defaultLightPositiveColor = "#181C21"
+    private val defaultDarkPositiveColor = "#E0E2EA"
 
     val preferences: SharedPreferences
 
@@ -24,9 +26,23 @@ class Preferences(activity: Activity) {
         preferences = activity.getSharedPreferences(prefKey, Context.MODE_PRIVATE)
     }
 
+    private fun isDarkMode(): Boolean {
+        return when (this.getTheme()) {
+            AppCompatDelegate.MODE_NIGHT_YES -> true
+            AppCompatDelegate.MODE_NIGHT_NO -> false
+            else -> {
+                val nightModeFlags = activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+                nightModeFlags == Configuration.UI_MODE_NIGHT_YES
+            }
+        }
+    }
+
     private fun getDefaultPositiveColor(): String {
-        val theme = this.getTheme()
-        return if (theme == AppCompatDelegate.MODE_NIGHT_NO) this.defaultLightPositiveColor else this.defaultDarkPositiveColor
+        return if (isDarkMode()) this.defaultDarkPositiveColor else this.defaultLightPositiveColor
+    }
+
+    private fun getDefaultNegativeColor(): String {
+        return if (isDarkMode()) this.defaultDarkNegativeColor else this.defaultLightNegativeColor
     }
 
     fun getTheme(): Int {
@@ -68,11 +84,11 @@ class Preferences(activity: Activity) {
     }
 
     fun getNegativeColor(): String {
-        val theme = this.getTheme()
-        val negColor = preferences.getString(Constants.negativeColorKey, defaultNegativeColor) ?: defaultNegativeColor
-        if (negColor == this.defaultDarkPositiveColor && theme == AppCompatDelegate.MODE_NIGHT_NO) {
+        val defaultNegative = this.getDefaultNegativeColor()
+        val negColor = preferences.getString(Constants.negativeColorKey, defaultNegative) ?: defaultNegative
+        if (negColor.equals(this.defaultDarkPositiveColor, ignoreCase = true) && !isDarkMode()) {
             return this.defaultLightPositiveColor
-        } else if (negColor == this.defaultLightPositiveColor && theme == AppCompatDelegate.MODE_NIGHT_YES) {
+        } else if (negColor.equals(this.defaultLightPositiveColor, ignoreCase = true) && isDarkMode()) {
             return this.defaultDarkPositiveColor
         }
         return negColor
@@ -80,7 +96,9 @@ class Preferences(activity: Activity) {
 
     fun setColor(colorKey: String, color: String) {
         var savedColor: String? = color
-        if (colorKey == Constants.positiveColorKey && savedColor?.lowercase() == this.getDefaultPositiveColor()) {
+        if (colorKey == Constants.positiveColorKey && savedColor.equals(this.getDefaultPositiveColor(), ignoreCase = true)) {
+            savedColor = null
+        } else if (colorKey == Constants.negativeColorKey && savedColor.equals(this.getDefaultNegativeColor(), ignoreCase = true)) {
             savedColor = null
         }
         with(preferences.edit()) {

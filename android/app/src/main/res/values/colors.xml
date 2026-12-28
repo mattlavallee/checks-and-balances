@@ -44,7 +44,7 @@
     <color name="color_palette_teal">#26A69A</color>
     <color name="color_palette_lime">#D4E157</color>
     <color name="color_palette_orange">#FFA726</color>
-    <color name="color_palette_grey">#969696</color>
+    <color name="color_palette_grey">@color/colorOnSurface</color>
 
     <string-array name="color_palette">
         <item>@color/color_palette_red</item>
