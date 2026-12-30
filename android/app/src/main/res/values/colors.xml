@@ -9,7 +9,8 @@
     <color name="colorSecondary">#516073</color> <!-- cool slate secondary accents -->
     <color name="colorOnSecondary">#FFFFFF</color> <!-- text/icons on colorSecondary -->
     <color name="colorOnSecondaryAlpha">#B3FFFFFF</color> <!-- 70% alpha colorOnSecondary for muted labels/icons -->
-    <color name="colorSecondaryContainer">#576679</color> <!-- active nav pull, filter chips, segmented control selection -->
+    <color name="colorSecondaryContainer">#D4E4Fb</color> <!-- active nav pull, filter chips, segmented control selection -->
+    <color name="colorOnSecondaryContainer">#576679</color> <!-- text/icons inside active nav pill and selected chips -->
     <color name="fragmentBackground">#F8F9FF</color> <!-- android:windowBackground and colorSurface -->
     <color name="colorSurfaceContainerLow">#F1F3FB</color> <!-- account and transaction cards -->
     <color name="colorSurfaceContainer">#ECEEF6</color> <!-- bottom sheets and bottom navigation bar -->

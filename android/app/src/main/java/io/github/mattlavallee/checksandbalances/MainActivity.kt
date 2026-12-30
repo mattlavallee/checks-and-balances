@@ -100,9 +100,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Offset FAB upward by half the bottom bar's system-bar padding so it stays
-        // vertically centered with the navigation items instead of the full inset height.
+        // vertically centered with the navigation items instead of the full inset height,
+        // and keep the fragment container ending cleanly above the BottomNavigationView.
         binding.bottomNavigation.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
             binding.fab.translationY = -view.paddingBottom / 2f
+            val navParams = binding.navHostFragment.layoutParams as? android.view.ViewGroup.MarginLayoutParams
+            if (navParams != null && navParams.bottomMargin != view.height) {
+                navParams.bottomMargin = view.height
+                binding.navHostFragment.layoutParams = navParams
+            }
         }
 
         syncBottomNavSelection()

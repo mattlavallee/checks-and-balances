@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.github.mattlavallee.checksandbalances.R
@@ -15,6 +16,7 @@ import io.github.mattlavallee.checksandbalances.core.Preferences
 import io.github.mattlavallee.checksandbalances.core.Constants
 import io.github.mattlavallee.checksandbalances.core.FormatUtils
 import io.github.mattlavallee.checksandbalances.core.adapters.AccountAdapter
+import io.github.mattlavallee.checksandbalances.core.adapters.NewAccountFooterAdapter
 import io.github.mattlavallee.checksandbalances.core.extensions.toMmmDd
 import io.github.mattlavallee.checksandbalances.database.entities.Account
 import io.github.mattlavallee.checksandbalances.databinding.FragmentAccountBinding
@@ -25,6 +27,7 @@ class AccountFragment: Fragment() {
     private lateinit var binding: FragmentAccountBinding
     private lateinit var preferences: Preferences
     private lateinit var accountAdapter: AccountAdapter
+    private lateinit var newAccountFooterAdapter: NewAccountFooterAdapter
     private val listener: SharedPreferences.OnSharedPreferenceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener{_, key ->
         if (key == "accountSort") {
             accountAdapter.setSortField(preferences.getAccountSortField())
@@ -42,6 +45,7 @@ class AccountFragment: Fragment() {
         binding = FragmentAccountBinding.bind(root)
         preferences = Preferences(requireActivity())
         accountAdapter = AccountAdapter(preferences, ::onEditAccount, ::onArchiveAccount, ::onDrillIntoAccount)
+        newAccountFooterAdapter = NewAccountFooterAdapter(::onNewAccount)
 
         val width = Resources.getSystem().displayMetrics.widthPixels
         val layoutParams = binding.accountSplashLogo.layoutParams
@@ -64,6 +68,7 @@ class AccountFragment: Fragment() {
 
             val emptyMessageVisibility = if (itList.isNotEmpty()) View.GONE else View.VISIBLE
             binding.accountEmptyContainer.visibility = emptyMessageVisibility
+            newAccountFooterAdapter.setVisible(itList.isNotEmpty())
 
             binding.accountSummary.accountSummaryAccountTotal.text = resources.getQuantityString(
                 R.plurals.fragment_account_summary_accounts_total,
@@ -81,9 +86,13 @@ class AccountFragment: Fragment() {
 
         binding.accountRecyclerView.layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         binding.accountRecyclerView.setHasFixedSize(true)
-        binding.accountRecyclerView.adapter = accountAdapter
+        binding.accountRecyclerView.adapter = ConcatAdapter(accountAdapter, newAccountFooterAdapter)
 
         return root
+    }
+
+    private fun onNewAccount() {
+        FormDispatcher.launch(requireActivity().supportFragmentManager, Constants.accountFormTag, null)
     }
 
     private fun onEditAccount(accountId: Int) {

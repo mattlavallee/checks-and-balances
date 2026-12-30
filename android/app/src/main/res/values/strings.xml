@@ -20,6 +20,7 @@
     </plurals>
     <string name="fragment_account_summary_last_updated">Updated %s</string>
     <string name="fragment_account_empty_message">To get started, use the + button below or left menu to add an account</string>
+    <string name="fragment_account_new_account">New Account</string>
 
     <string name="fragment_manage_tags_title">Manage Tags</string>
 

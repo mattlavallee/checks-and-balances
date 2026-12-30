@@ -10,6 +10,7 @@
     <color name="colorOnSecondary">#233143</color> <!-- text/icons on colorSecondary -->
     <color name="colorOnSecondaryAlpha">#B3233143</color> <!-- 70% alpha colorOnSecondary for muted labels/icons -->
     <color name="colorSecondaryContainer">#3E4D5F</color> <!-- active nav pull, filter chips, segmented control selection -->
+    <color name="colorOnSecondaryContainer">#ADBDD3</color> <!-- text/icons inside active nav pill and selected chips -->
     <color name="fragmentBackground">#101419</color> <!-- android:windowBackground and colorSurface -->
     <color name="colorSurfaceContainerLow">#181C21</color> <!-- account and transaction cards -->
     <color name="colorSurfaceContainer">#1C2025</color> <!-- bottom sheets and bottom navigation bar -->
