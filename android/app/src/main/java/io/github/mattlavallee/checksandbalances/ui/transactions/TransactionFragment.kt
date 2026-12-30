@@ -57,7 +57,7 @@ class TransactionFragment: Fragment() {
         transactionViewModel.getAccount(accountId!!).observe(viewLifecycleOwner) { account ->
             this.accountName = account.name
             this.accountStartingBalance = account.startingBalance
-            binding.transactionAccountName.text = getString(R.string.account_and_balance, this.accountName, FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance))
+            binding.transactionSummary.transactionSummaryTotal.text = FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance)
             binding.transactionEmptyContainer.emptyTransactionMessage.text = getString(R.string.fragment_transaction_empty_message, this.accountName)
             (activity as? MainActivity)?.setToolbarTitle(
                 title = account.name,
@@ -75,8 +75,12 @@ class TransactionFragment: Fragment() {
             this.totalBalance = 0.0
             transactions.forEach { this.totalBalance += it.transaction.amount }
 
-            binding.transactionAccountName.text = getString(R.string.account_and_balance, this.accountName, FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance))
-
+            binding.transactionSummary.transactionSummaryTotal.text = FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance)
+            binding.transactionSummary.transactionSummaryEntryTotal.text = resources.getQuantityString(
+                R.plurals.fragment_transaction_summary_entries,
+                transactions.size,
+                transactions.size
+            )
             val emptyMessageVisibility = if (itList.isNotEmpty()) View.GONE else View.VISIBLE
             binding.transactionEmptyContainer.root.visibility = emptyMessageVisibility
         }
