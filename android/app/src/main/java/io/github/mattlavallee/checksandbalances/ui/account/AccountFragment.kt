@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.ConcatAdapter
@@ -75,6 +76,8 @@ class AccountFragment: Fragment() {
                 accounts.size,
                 accounts.size
             )
+            val totalColor = if (accounts.isEmpty()) R.color.colorControlNormal else R.color.colorPrimary
+            binding.accountSummary.accountSummaryAccountTotal.setTextColor(ContextCompat.getColor(requireContext(), totalColor))
             val allAccountTotal = accounts.fold(0.0) { acc, act ->
                 acc + act.startingBalance
             }
