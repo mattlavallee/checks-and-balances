@@ -53,16 +53,11 @@ class TransactionFragment: Fragment() {
         accountId = arguments?.getInt("accountId")
         accountViewModel.activeAccountId.value = accountId
 
-        val width = Resources.getSystem().displayMetrics.widthPixels
-        val layoutParams = binding.transactionSplashLogo.layoutParams
-        layoutParams.width = (width / 2)
-        layoutParams.height = (width / 2)
-        binding.transactionSplashLogo.layoutParams = layoutParams
-
         transactionViewModel.getAccount(accountId!!).observe(viewLifecycleOwner) {
             this.accountName = it.name
             this.accountStartingBalance = it.startingBalance
             binding.transactionAccountName.text = getString(R.string.account_and_balance, this.accountName, FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance))
+            binding.transactionEmptyContainer.emptyTransactionMessage.text = getString(R.string.fragment_transaction_empty_message, this.accountName)
         }
         transactionViewModel.getTransactionsForAccount(accountId!!).observe(viewLifecycleOwner) { itList ->
             val transactions: ArrayList<TransactionWithTags> = ArrayList()
@@ -78,14 +73,20 @@ class TransactionFragment: Fragment() {
             binding.transactionAccountName.text = getString(R.string.account_and_balance, this.accountName, FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance))
 
             val emptyMessageVisibility = if (itList.isNotEmpty()) View.GONE else View.VISIBLE
-            binding.transactionEmptyContainer.visibility = emptyMessageVisibility
+            binding.transactionEmptyContainer.root.visibility = emptyMessageVisibility
         }
+
+        binding.transactionEmptyContainer.createTransactionButton.setOnClickListener { onNewTransaction() }
 
         binding.transactionRecyclerView.layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         binding.transactionRecyclerView.setHasFixedSize(true)
         binding.transactionRecyclerView.adapter = transactionAdapter
 
         return root
+    }
+
+    private fun onNewTransaction() {
+        FormDispatcher.launch(requireActivity().supportFragmentManager, Constants.transactionFormTag, null)
     }
 
     private fun onEditTransaction(transactionId: Int) {
