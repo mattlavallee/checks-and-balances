@@ -70,12 +70,6 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
-//        binding.navigationAppBar.setNavigationOnClickListener {
-//            val navigationBottomSheetMenu: NavigationBottomSheet =
-//                supportFragmentManager.findFragmentByTag(Constants.homeMenuTag) as NavigationBottomSheet?
-//                    ?: NavigationBottomSheet()
-//            navigationBottomSheetMenu.show(supportFragmentManager, Constants.homeMenuTag)
-//        }
 
         var accountCount = 0
         accountViewModel.getAllAccounts().observe(this, Observer {itList ->
