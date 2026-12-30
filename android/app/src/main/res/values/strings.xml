@@ -19,8 +19,11 @@
         <item quantity="other">%d accounts</item>
     </plurals>
     <string name="fragment_account_summary_last_updated">Updated %s</string>
-    <string name="fragment_account_empty_message">To get started, use the + button below or left menu to add an account</string>
     <string name="fragment_account_new_account">New Account</string>
+    <string name="fragment_account_empty_title">No accounts</string>
+    <string name="fragment_account_empty_message">Create your first account or bucket to start tracking expenses.</string>
+    <string name="fragment_account_empty_button">Create Account</string>
+    <string name="fragment_account_empty_disclaimer">With zero accounts, the center + button also creates an account.</string>
 
     <string name="fragment_manage_tags_title">Manage Tags</string>
 

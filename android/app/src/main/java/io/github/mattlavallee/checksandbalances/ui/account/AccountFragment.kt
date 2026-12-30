@@ -48,12 +48,6 @@ class AccountFragment: Fragment() {
         accountAdapter = AccountAdapter(preferences, ::onEditAccount, ::onArchiveAccount, ::onDrillIntoAccount)
         newAccountFooterAdapter = NewAccountFooterAdapter(::onNewAccount)
 
-        val width = Resources.getSystem().displayMetrics.widthPixels
-        val layoutParams = binding.accountSplashLogo.layoutParams
-        layoutParams.width = (width / 2)
-        layoutParams.height = (width / 2)
-        binding.accountSplashLogo.layoutParams = layoutParams
-
         accountViewModel.getAllAccountsWithSum().observe(viewLifecycleOwner) {itList ->
             val accounts: ArrayList<Account> = ArrayList()
             var lastModified: Long = 0
@@ -68,7 +62,7 @@ class AccountFragment: Fragment() {
             accountAdapter.setSortField(preferences.getAccountSortField())
 
             val emptyMessageVisibility = if (itList.isNotEmpty()) View.GONE else View.VISIBLE
-            binding.accountEmptyContainer.visibility = emptyMessageVisibility
+            binding.accountEmptyContainer.root.visibility = emptyMessageVisibility
             newAccountFooterAdapter.setVisible(itList.isNotEmpty())
 
             binding.accountSummary.accountSummaryAccountTotal.text = resources.getQuantityString(
@@ -91,6 +85,7 @@ class AccountFragment: Fragment() {
         binding.accountRecyclerView.setHasFixedSize(true)
         binding.accountRecyclerView.adapter = ConcatAdapter(accountAdapter, newAccountFooterAdapter)
 
+        binding.accountEmptyContainer.createAccountButton.setOnClickListener { onNewAccount() }
         return root
     }
 
