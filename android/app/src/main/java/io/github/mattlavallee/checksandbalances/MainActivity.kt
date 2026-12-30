@@ -107,8 +107,10 @@ class MainActivity : AppCompatActivity() {
 
         syncBottomNavSelection()
         syncToolbarBackArrow()
+        syncToolbarTitle()
         supportFragmentManager.addOnBackStackChangedListener {
             syncBottomNavSelection()
+            syncToolbarTitle()
         }
 
         lifecycleScope.launch {
@@ -125,6 +127,26 @@ class MainActivity : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.bottom_nav_menu, menu)
         return true
+    }
+
+    fun setToolbarTitle(title: CharSequence, subtitle: CharSequence? = null) {
+        binding.mainAppToolbar.title = title
+        binding.mainAppToolbar.subtitle = subtitle
+    }
+
+    private fun syncToolbarTitle() {
+        val stackCount = supportFragmentManager.backStackEntryCount
+        val activeTag = if (stackCount > 0) {
+            supportFragmentManager.getBackStackEntryAt(stackCount - 1).name
+        } else {
+            Constants.accountViewTag
+        }
+
+        when (activeTag) {
+            Constants.utilitiesViewTag -> setToolbarTitle(getString(R.string.app_bar_utilities))
+            Constants.transactionViewTag -> Unit // Updated by TransactionFragment once the account loads
+            else -> setToolbarTitle(getString(R.string.app_name))
+        }
     }
 
     private fun syncBottomNavSelection() {
@@ -148,10 +170,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun syncToolbarBackArrow() {
-        val currentFragment = supportFragmentManager.findFragmentByTag(Constants.accountViewTag)
-        val isAccountOverview = currentFragment is AccountFragment
-        val hasBackStack = supportFragmentManager.backStackEntryCount > 0
-        val showBackArrow = hasBackStack && !isAccountOverview
+        val stackCount = supportFragmentManager.backStackEntryCount
+        val currFragment = if (stackCount > 0) {
+            supportFragmentManager.getBackStackEntryAt(stackCount - 1).name
+        } else {
+            Constants.accountViewTag
+        }
+        val showBackArrow = stackCount > 0 && currFragment != Constants.accountViewTag
 
         if (showBackArrow) {
             binding.mainAppToolbar.setNavigationIcon(R.drawable.ic_arrow_back)

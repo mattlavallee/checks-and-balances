@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import io.github.mattlavallee.checksandbalances.MainActivity
 import io.github.mattlavallee.checksandbalances.R
 import io.github.mattlavallee.checksandbalances.core.Constants
 import io.github.mattlavallee.checksandbalances.core.FormatUtils
@@ -53,11 +54,15 @@ class TransactionFragment: Fragment() {
         accountId = arguments?.getInt("accountId")
         accountViewModel.activeAccountId.value = accountId
 
-        transactionViewModel.getAccount(accountId!!).observe(viewLifecycleOwner) {
-            this.accountName = it.name
-            this.accountStartingBalance = it.startingBalance
+        transactionViewModel.getAccount(accountId!!).observe(viewLifecycleOwner) { account ->
+            this.accountName = account.name
+            this.accountStartingBalance = account.startingBalance
             binding.transactionAccountName.text = getString(R.string.account_and_balance, this.accountName, FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance))
             binding.transactionEmptyContainer.emptyTransactionMessage.text = getString(R.string.fragment_transaction_empty_message, this.accountName)
+            (activity as? MainActivity)?.setToolbarTitle(
+                title = account.name,
+                subtitle = account.description?.takeIf { it.isNotBlank() }
+            )
         }
         transactionViewModel.getTransactionsForAccount(accountId!!).observe(viewLifecycleOwner) { itList ->
             val transactions: ArrayList<TransactionWithTags> = ArrayList()
