@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.removeItemAt
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textview.MaterialTextView
 import io.github.mattlavallee.checksandbalances.R
@@ -31,7 +32,7 @@ class AccountAdapter(
         val accountName: MaterialTextView = itemView.findViewById(R.id.account_card_view_name)
         val accountTotal: MaterialTextView = itemView.findViewById(R.id.account_card_view_transaction_total)
         val accountDescription: MaterialTextView = itemView.findViewById(R.id.account_card_view_description)
-        val accountOverflow: MaterialTextView = itemView.findViewById(R.id.account_card_view_options_button)
+        val accountOverflow: MaterialButton = itemView.findViewById(R.id.account_card_view_options_button)
     }
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, index: Int): AccountViewHolder {
