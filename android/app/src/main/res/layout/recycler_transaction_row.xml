@@ -14,63 +14,80 @@
     card_view:contentPadding="16dp">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content">
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/transaction_card_view_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
             android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface"
             android:maxLines="1"
             android:ellipsize="end"
             card_view:layout_constraintTop_toTopOf="parent"
             card_view:layout_constraintStart_toStartOf="parent"
-            card_view:layout_constraintBottom_toTopOf="@id/transaction_card_view_amount"/>
+            card_view:layout_constraintEnd_toStartOf="@id/transaction_card_view_amount" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/transaction_card_view_date_description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_title"
+            card_view:layout_constraintStart_toStartOf="parent"
+            card_view:layout_constraintEnd_toStartOf="@id/transaction_card_view_amount"/>
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/transaction_card_view_amount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface"
             android:maxLines="1"
-            card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_title"
-            card_view:layout_constraintLeft_toLeftOf="parent"
-            card_view:layout_constraintBottom_toTopOf="@id/transaction_card_view_date_description"/>
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/transaction_card_view_date_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:gravity="start"
-            android:textAlignment="viewStart"
-            card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_amount"
-            card_view:layout_constraintLeft_toLeftOf="parent"
-            card_view:layout_constraintRight_toRightOf="parent"/>
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/transaction_card_view_tags"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:gravity="start"
-            android:ellipsize="end"
-            android:textAlignment="viewStart"
-            android:drawableStart="@drawable/ic_tag_14"
-            android:drawablePadding="3sp"
-            android:drawableTint="@color/colorIconTint"
-            android:paddingStart="0sp"
-            android:paddingEnd="16sp"
+            card_view:layout_constraintEnd_toEndOf="parent"
+            card_view:layout_constraintTop_toTopOf="parent"/>
+        <ImageView
+            android:id="@+id/transaction_card_tag_icon"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginTop="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tag_14"
+            card_view:layout_constraintStart_toStartOf="parent"
             card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_date_description"
-            card_view:layout_constraintLeft_toLeftOf="parent"
-            card_view:layout_constraintRight_toRightOf="parent"
-        />
-        <com.google.android.material.textview.MaterialTextView
+            card_view:tint="?attr/colorOnSurfaceVariant" />
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/transaction_card_tag_group"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            card_view:chipSpacingHorizontal="6dp"
+            card_view:chipSpacingVertical="6dp"
+            card_view:singleLine="false"
+            card_view:layout_constraintBottom_toBottomOf="parent"
+            card_view:layout_constraintEnd_toStartOf="@id/transaction_card_view_options_button"
+            card_view:layout_constraintStart_toEndOf="@id/transaction_card_tag_icon"
+            card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_date_description" />
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/transaction_card_view_options_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/vertical_ellipsis"
-            android:textAppearance="?attr/textAppearanceBodySmall"
-            android:paddingStart="5dp"
-            android:paddingEnd="5dp"
-            card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_date_description"
-            card_view:layout_constraintRight_toRightOf="parent"
-            card_view:layout_constraintBottom_toBottomOf="parent" />
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/transaction_card_settings_description"
+            android:insetLeft="0dp"
+            android:insetRight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            card_view:icon="@drawable/ic_more_vert"
+            card_view:iconGravity="textStart"
+            card_view:iconPadding="0dp"
+            card_view:iconSize="18dp"
+            card_view:iconTint="?attr/colorOnSurfaceVariant"
+            card_view:layout_constraintBottom_toBottomOf="parent"
+            card_view:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

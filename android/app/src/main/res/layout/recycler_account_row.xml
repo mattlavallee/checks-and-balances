@@ -49,7 +49,7 @@
             style="@style/Widget.Material3.Button.IconButton"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:contentDescription="@string/transaction_card_settings_description"
+            android:contentDescription="@string/account_card_settings_description"
             android:insetLeft="0dp"
             android:insetRight="0dp"
             android:insetTop="0dp"

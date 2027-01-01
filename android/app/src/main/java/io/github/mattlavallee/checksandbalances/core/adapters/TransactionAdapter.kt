@@ -5,8 +5,10 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
 import io.github.mattlavallee.checksandbalances.R
 import io.github.mattlavallee.checksandbalances.core.FormatUtils
 import io.github.mattlavallee.checksandbalances.core.Preferences
@@ -97,8 +99,15 @@ class TransactionAdapter(
         )
         holder.binding.transactionCardView.tag = transWithTags.transaction.transactionId
 
-        val tagNames = transWithTags.tags.sortedBy { it.name }.joinToString(", ") { it.name }
-        holder.binding.transactionCardViewTags.text = tagNames
+        holder.binding.transactionCardTagGroup.removeAllViews()
+        val tagInflater = LayoutInflater.from(holder.binding.transactionCardTagGroup.context)
+        transWithTags.tags.sortedBy { it.name }.forEach { tag ->
+            val chip = tagInflater.inflate(R.layout.layout_transaction_tag, holder.binding.transactionCardTagGroup, false) as Chip
+            chip.text = tag.name
+            chip.isCheckable = false
+            chip.id = tag.tagId
+            holder.binding.transactionCardTagGroup.addView(chip)
+        }
 
         holder.binding.transactionCardViewOptionsButton.tag = transWithTags.transaction.transactionId
         holder.binding.transactionCardViewOptionsButton.setOnClickListener {

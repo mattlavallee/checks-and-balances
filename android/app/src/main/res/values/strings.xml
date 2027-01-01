@@ -17,6 +17,7 @@
     <string name="fragment_account_empty_message">Create your first account or bucket to start tracking expenses.</string>
     <string name="fragment_account_empty_button">Create Account</string>
     <string name="fragment_account_empty_disclaimer">With zero accounts, the center + button also creates an account.</string>
+    <string name="account_card_settings_description">Account settings</string>
 
     <string name="fragment_transaction_summary">Account Total</string>
     <plurals name="fragment_transaction_summary_entries">
@@ -26,6 +27,7 @@
     <string name="fragment_transaction_empty_title">No transactions yet</string>
     <string name="fragment_transaction_empty_message">Log your first expense or deduction in %s to see your running total here</string>
     <string name="fragment_transaction_empty_button">Create Transaction</string>
+    <string name="transaction_card_settings_description">Transaction settings</string>
 
     <string name="fragment_manage_tags_title">Manage Tags</string>
 
@@ -65,8 +67,6 @@
     <string name="currency_convert_button_text">Convert</string>
     <string name="currency_conversion_placeholder">--</string>
     <string name="currency_loading_text">Updating exchange rates&#8230;</string>
-
-    <string name="vertical_ellipsis">&#8942;</string>
 
     <string-array name="app_settings_account_sortType">
         <item>Name</item>
