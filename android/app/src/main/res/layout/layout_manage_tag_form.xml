@@ -49,7 +49,6 @@
         android:textAlignment="center"
         android:gravity="end|center"
         android:backgroundTint="@color/colorOnSecondary"
-        android:theme="@style/RobotoThinButton"
         app:layout_constraintTop_toBottomOf="@id/edit_tag_name_wrapper"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

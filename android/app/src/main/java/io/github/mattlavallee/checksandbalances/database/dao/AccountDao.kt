@@ -11,7 +11,8 @@ interface AccountDao {
     fun getAll(): LiveData<List<Account>>
 
     @Query("SELECT accounts.id, accounts.name, accounts.description, " +
-            "accounts.starting_balance, accounts.is_active, SUM(transactions.amount) AS sum " +
+            "accounts.starting_balance, accounts.is_active, SUM(transactions.amount) AS sum, " +
+            "MAX(transactions.date_time_modified) AS last_modified " +
             "FROM accounts LEFT OUTER JOIN transactions on accounts.id = transactions.account_id AND transactions.is_active = 1 " +
             "WHERE accounts.is_active = 1 GROUP BY accounts.id")
     fun getAllWithTransactionTotal(): LiveData<List<AccountWithSum>>

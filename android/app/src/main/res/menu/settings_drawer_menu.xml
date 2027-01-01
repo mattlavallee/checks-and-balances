@@ -23,6 +23,6 @@
     </group>
     <group android:checkableBehavior="none">
         <item android:id="@+id/settings_archive_transactions"
-            android:title="@string/home_delete_transactions" />
+            android:title="@string/settings_archive_transactions" />
     </group>
 </menu>

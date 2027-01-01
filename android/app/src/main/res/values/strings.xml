@@ -1,15 +1,33 @@
 <resources>
     <string name="app_name">Checks and Balances</string>
 
-    <string name="home_create_account">Add Account</string>
-    <string name="home_create_transaction">Add Transaction</string>
-    <string name="home_delete_transactions">Archive Transactions</string>
-    <string name="home_account_overview">Account Overview</string>
-    <string name="home_utilities">Utilities</string>
-    <string name="home_feedback">Help &amp; Feedback</string>
+    <string name="app_bar_accounts">Accounts</string>
+    <string name="app_bar_utilities">Utilities</string>
+    <string name="app_bar_menu_settings">Settings</string>
 
-    <string name="fragment_account_title">Accounts Overview</string>
-    <string name="fragment_account_empty_message">To get started, use the + button below or left menu to add an account</string>
+    <string name="fragment_account_title">Accounts</string>
+    <string name="fragment_account_summary">All Accounts Total</string>
+    <plurals name="fragment_account_summary_accounts_total">
+        <item quantity="one">%d account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <string name="fragment_account_summary_last_updated">Updated %s</string>
+    <string name="fragment_account_new_account">New Account</string>
+    <string name="fragment_account_empty_title">No accounts yet</string>
+    <string name="fragment_account_empty_message">Create your first account or bucket to start tracking expenses.</string>
+    <string name="fragment_account_empty_button">Create Account</string>
+    <string name="fragment_account_empty_disclaimer">With zero accounts, the center + button also creates an account.</string>
+    <string name="account_card_settings_description">Account settings</string>
+
+    <string name="fragment_transaction_summary">Account Total</string>
+    <plurals name="fragment_transaction_summary_entries">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <string name="fragment_transaction_empty_title">No transactions yet</string>
+    <string name="fragment_transaction_empty_message">Log your first expense or deduction in %s to see your running total here</string>
+    <string name="fragment_transaction_empty_button">Create Transaction</string>
+    <string name="transaction_card_settings_description">Transaction settings</string>
 
     <string name="fragment_manage_tags_title">Manage Tags</string>
 
@@ -19,6 +37,7 @@
     <string name="settings_switch_theme">Theme</string>
     <string name="settings_positive_color">Positive Color</string>
     <string name="settings_negative_color">Negative Color</string>
+    <string name="settings_archive_transactions">Archive Transactions</string>
 
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
@@ -49,8 +68,6 @@
     <string name="currency_conversion_placeholder">--</string>
     <string name="currency_loading_text">Updating exchange rates&#8230;</string>
 
-    <string name="vertical_ellipsis">&#8942;</string>
-
     <string-array name="app_settings_account_sortType">
         <item>Name</item>
         <item>Balance</item>
@@ -63,8 +80,6 @@
         <item>Description</item>
         <item>Date</item>
     </string-array>
-
-    <string name="account_and_balance">%1$s %2$s</string>
 
     <string name="manage_tags_label">%s (%d)</string>
 

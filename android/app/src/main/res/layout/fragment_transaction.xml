@@ -6,42 +6,19 @@
     android:layout_height="match_parent"
     android:background="@color/fragmentBackground"
     android:tag="TRANSACTION_FRAGMENT">
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/app_logo_container"
+    <include
+        android:id="@+id/transaction_summary"
+        layout="@layout/fragment_transaction_summary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical|center_horizontal"
-        android:orientation="horizontal"
-        android:paddingBottom="10sp"
+        android:layout_marginLeft="5dp"
+        android:layout_marginRight="5dp"
         app:layout_constraintVertical_chainStyle="spread"
-        app:layout_constraintBottom_toTopOf="@id/transaction_account_name"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/app_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:textSize="24sp"
-            android:paddingStart="20sp"
-            android:paddingEnd="20sp"
-            android:text="@string/app_name" />
-    </androidx.appcompat.widget.LinearLayoutCompat>
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/transaction_account_name"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintVertical_chainStyle="spread"
-        app:layout_constraintStart_toStartOf="@id/app_logo_container"
-        app:layout_constraintTop_toTopOf="@id/app_logo_container"
-        app:layout_constraintBottom_toTopOf="@id/transaction_recycler_view" />
+        app:layout_constraintBottom_toTopOf="@id/transaction_recycler_view"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/transaction_recycler_view"
         android:layout_width="match_parent"
@@ -51,30 +28,18 @@
         app:layout_constrainedHeight="true"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/transaction_account_name"
+        app:layout_constraintTop_toBottomOf="@id/transaction_summary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"/>
-    <androidx.appcompat.widget.LinearLayoutCompat
+
+    <include
         android:id="@+id/transaction_empty_container"
+        layout="@layout/fragment_transaction_empty"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical|center_horizontal"
-        android:orientation="vertical">
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/transaction_splash_logo"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:adjustViewBounds="true"
-            android:scaleType="centerCrop"
-            android:src="@mipmap/ic_cab_launcher_foreground" />
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/transaction_empty_message"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:textSize="16sp"
-            android:paddingStart="20sp"
-            android:paddingEnd="20sp"
-            android:text="@string/transaction_empty_message" />
-    </androidx.appcompat.widget.LinearLayoutCompat>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

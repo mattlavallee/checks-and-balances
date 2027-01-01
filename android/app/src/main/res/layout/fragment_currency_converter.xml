@@ -10,7 +10,6 @@
         android:id="@+id/currency_starting_value_container"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:theme="@style/RobotoThinTextBox"
         android:hint="@string/currency_starting_value_hint"
         app:hintTextColor="@color/colorOnSecondary"
         app:prefixTextColor="@color/colorOnSecondary"
@@ -48,7 +47,7 @@
         app:layout_constraintRight_toRightOf="parent">
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/from_currency_container"
-            style="@style/RobotoThinAutoCompleteOutline"
+            style="?attr/textInputOutlinedExposedDropdownMenuStyle"
             android:layout_width="140dp"
             android:layout_height="wrap_content"
             android:hint="@string/currency_starting_prompt"
@@ -74,7 +73,7 @@
             android:paddingRight="10dp" />
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/to_currency_container"
-            style="@style/RobotoThinAutoCompleteOutline"
+            style="?attr/textInputOutlinedExposedDropdownMenuStyle"
             android:layout_width="140dp"
             android:layout_height="wrap_content"
             android:hint="@string/currency_target_prompt"

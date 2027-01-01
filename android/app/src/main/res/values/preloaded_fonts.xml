@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="preloaded_fonts" translatable="false">
+        <item>@font/instrument_sans</item>
+        <item>@font/wix_madefor_display</item>
+        <item>@font/red_hat_mono</item>
+    </array>
+</resources>
