@@ -99,6 +99,9 @@ class TransactionAdapter(
         )
         holder.binding.transactionCardView.tag = transWithTags.transaction.transactionId
 
+        val hasTags = transWithTags.tags.isNotEmpty()
+        holder.binding.transactionCardTagIcon.isVisible = hasTags
+        holder.binding.transactionCardTagGroup.isVisible = hasTags
         holder.binding.transactionCardTagGroup.removeAllViews()
         val tagInflater = LayoutInflater.from(holder.binding.transactionCardTagGroup.context)
         transWithTags.tags.sortedBy { it.name }.forEach { tag ->

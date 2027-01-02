@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.chip.Chip
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.Chip.Filter"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:textAppearance="?attr/textAppearanceLabelMedium"
+    android:textColor="@color/selector_filter_chip_text"
+    android:textSize="12sp"
+    app:checkedIcon="@drawable/ic_check"
+    app:checkedIconTint="@color/selector_filter_chip_text"
+    app:checkedIconVisible="true"
+    app:chipBackgroundColor="@color/selector_filter_chip_bg"
+    app:chipCornerRadius="8dp"
+    app:chipEndPadding="4dp"
+    app:chipMinHeight="28dp"
+    app:chipStartPadding="4dp"
+    app:chipStrokeWidth="1dp"
+    app:chipStrokeColor="@color/selector_filter_chip_stroke"
+    app:ensureMinTouchTargetSize="false" />

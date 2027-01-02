@@ -10,12 +10,14 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.Chip
 import io.github.mattlavallee.checksandbalances.MainActivity
 import io.github.mattlavallee.checksandbalances.R
 import io.github.mattlavallee.checksandbalances.core.Constants
 import io.github.mattlavallee.checksandbalances.core.FormatUtils
 import io.github.mattlavallee.checksandbalances.core.Preferences
 import io.github.mattlavallee.checksandbalances.core.adapters.TransactionAdapter
+import io.github.mattlavallee.checksandbalances.database.entities.Tag
 import io.github.mattlavallee.checksandbalances.database.entities.TransactionWithTags
 import io.github.mattlavallee.checksandbalances.databinding.FragmentTransactionBinding
 import io.github.mattlavallee.checksandbalances.ui.account.AccountViewModel
@@ -40,6 +42,8 @@ class TransactionFragment: Fragment() {
     private var accountName: String = ""
     private var totalBalance: Double = 0.0
     private var accountStartingBalance: Double = 0.0
+    private var allTransactions: ArrayList<TransactionWithTags> = ArrayList()
+    private var selectedFilterId: Int = 0
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -65,24 +69,49 @@ class TransactionFragment: Fragment() {
             )
         }
         transactionViewModel.getTransactionsForAccount(accountId!!).observe(viewLifecycleOwner) { itList ->
-            val transactions: ArrayList<TransactionWithTags> = ArrayList()
-            itList.mapTo(transactions) {
+            this.allTransactions = ArrayList()
+            itList.mapTo(this.allTransactions) {
                 TransactionWithTags(it.transaction, it.tags)
             }
-            transactionAdapter.setData(transactions)
+            this.applyFilterToTransactions()
             transactionAdapter.setSortField(preferences.getTransactionSortField())
 
+            val allTags: ArrayList<Tag> = ArrayList()
             this.totalBalance = 0.0
-            transactions.forEach { this.totalBalance += it.transaction.amount }
+            this.allTransactions.forEach {
+                this.totalBalance += it.transaction.amount
+                allTags += it.tags
+            }
+            val uniqueTags: List<Tag> = listOf(Tag(0, "All", true)) + allTags.distinct().sortedBy {it.name}
+            if (uniqueTags.none {it.tagId == selectedFilterId}) {
+                this.selectedFilterId = 0
+            }
+            binding.transactionFilterChipGroup.removeAllViews()
+            val tagInflater = LayoutInflater.from(requireContext())
+            uniqueTags.forEach{ tag ->
+                val chip = tagInflater.inflate(R.layout.layout_transaction_filter_tag, binding.transactionFilterChipGroup, false) as Chip
+                chip.text = tag.name
+                chip.id = tag.tagId
+                chip.isCheckable = true
+                chip.isChecked = tag.tagId == selectedFilterId
+                binding.transactionFilterChipGroup.addView(chip)
+            }
 
             binding.transactionSummary.transactionSummaryTotal.text = FormatUtils.currencyFormat().format(this.accountStartingBalance + this.totalBalance)
             binding.transactionSummary.transactionSummaryEntryTotal.text = resources.getQuantityString(
                 R.plurals.fragment_transaction_summary_entries,
-                transactions.size,
-                transactions.size
+                this.allTransactions.size,
+                this.allTransactions.size
             )
             val emptyMessageVisibility = if (itList.isNotEmpty()) View.GONE else View.VISIBLE
             binding.transactionEmptyContainer.root.visibility = emptyMessageVisibility
+        }
+
+        binding.transactionFilterChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val newFilterId = checkedIds.firstOrNull() ?: 0
+            if (newFilterId == selectedFilterId) return@setOnCheckedStateChangeListener
+            this.selectedFilterId = newFilterId
+            this.applyFilterToTransactions()
         }
 
         binding.transactionEmptyContainer.createTransactionButton.setOnClickListener { onNewTransaction() }
@@ -92,6 +121,17 @@ class TransactionFragment: Fragment() {
         binding.transactionRecyclerView.adapter = transactionAdapter
 
         return root
+    }
+
+    private fun applyFilterToTransactions() {
+        val filteredTransactions = if (this.selectedFilterId == 0) {
+            this.allTransactions
+        } else {
+            ArrayList(this.allTransactions.filter { transaction ->
+                transaction.tags.any { it.tagId == selectedFilterId }
+            })
+        }
+        transactionAdapter.setData(filteredTransactions)
     }
 
     private fun onNewTransaction() {

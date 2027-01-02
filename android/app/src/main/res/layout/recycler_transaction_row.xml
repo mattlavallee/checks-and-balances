@@ -87,7 +87,9 @@
             card_view:iconPadding="0dp"
             card_view:iconSize="18dp"
             card_view:iconTint="?attr/colorOnSurfaceVariant"
+            card_view:layout_constraintTop_toBottomOf="@id/transaction_card_view_amount"
             card_view:layout_constraintBottom_toBottomOf="parent"
-            card_view:layout_constraintEnd_toEndOf="parent" />
+            card_view:layout_constraintEnd_toEndOf="parent"
+            card_view:layout_constraintVertical_bias="1.0"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>
